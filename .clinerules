@@ -1,0 +1,58 @@
+# Claude Code Custom Instructions
+
+## Project Context
+
+This is a Spec-Driven Development (SDD) project using the Specify framework.
+
+**Key Files to Read:**
+- `CLAUDE.md` - Complete development guidelines and rules
+- `.specify/memory/constitution.md` - Project principles and standards
+- `specs/**/*.md` - Feature specifications and plans
+- `history/adr/*.md` - Architecture decisions
+
+## Working with This Project
+
+### Commands Available
+Located in `.claude/commands/`, use these for structured workflows:
+- `sp.specify` - Create feature specs
+- `sp.plan` - Generate implementation plans
+- `sp.tasks` - Break down into tasks
+- `sp.implement` - Execute with TDD
+- `sp.adr` - Document architecture decisions
+- `sp.phr` - Create prompt history records
+
+### Development Process
+1. **Spec First** - Always start with requirements
+2. **Plan Architecture** - Think before coding
+3. **Break into Tasks** - Small, testable increments
+4. **TDD Cycle** - Red → Green → Refactor
+5. **Document Decisions** - PHRs and ADRs
+
+### Important Rules
+- Create PHRs for all significant work (see CLAUDE.md)
+- Suggest ADRs for architectural decisions (never auto-create)
+- Treat MCP tools and CLI as authoritative sources
+- Keep changes small and testable
+- Ask clarifying questions when ambiguous
+
+### File Structure
+```
+specs/<feature>/          # Feature specifications
+  spec.md                 # Requirements
+  plan.md                 # Architecture
+  tasks.md                # Task breakdown
+history/
+  prompts/                # Prompt History Records
+  adr/                    # Architecture Decision Records
+.specify/
+  templates/              # Document templates
+  scripts/powershell/     # Automation scripts
+```
+
+## Context Priority
+When providing assistance, prioritize in this order:
+1. CLAUDE.md rules and guidelines
+2. Project constitution
+3. Existing specs and plans
+4. ADRs and PHRs for historical context
+5. Code implementation details

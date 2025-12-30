@@ -1,0 +1,19 @@
+{
+  "claude.contextFiles": [
+    "CLAUDE.md",
+    ".specify/memory/constitution.md",
+    "specs/**/*.md",
+    "history/adr/*.md",
+    ".clinerules"
+  ],
+  "claude.maxContextFiles": 20,
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/__pycache__": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.git": true
+  }
+}

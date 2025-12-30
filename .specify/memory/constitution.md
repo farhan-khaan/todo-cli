@@ -1,55 +1,173 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# ACLI Rovo Dev Workspace Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (SDD)
+- Every feature starts with a specification (`spec.md`)
+- Architecture planning precedes implementation (`plan.md`)
+- Tasks are broken down, prioritized, and testable (`tasks.md`)
+- No code without a spec, no implementation without a plan
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Test-Driven Development (TDD)
+- **Red-Green-Refactor** cycle is mandatory
+- Write tests first, get approval, watch them fail, then implement
+- Every feature must have unit tests
+- Integration tests for cross-component interactions
+- Test coverage is a quality gate, not a goal
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Documentation as Code
+- Architecture Decision Records (ADRs) for significant decisions
+- Prompt History Records (PHRs) for all AI interactions
+- Code comments explain "why", not "what"
+- README files in every major directory
+- Up-to-date API documentation
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Small, Incremental Changes
+- Prefer smallest viable diff
+- One concern per commit/PR
+- No refactoring unrelated code in feature branches
+- Breaking changes require migration plans
+- Feature flags for gradual rollout
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Explicit Over Implicit
+- No magic numbers or unexplained constants
+- Clear error messages with context
+- Explicit dependencies (no hidden globals)
+- Configuration over convention (when it matters)
+- Type safety where applicable
 
-### [PRINCIPLE_6_NAME]
+### VI. Human-in-the-Loop
+- AI agents ask clarifying questions when requirements are unclear
+- Architectural decisions require human approval
+- Security-sensitive changes need explicit review
+- Production deployments require manual confirmation
 
+## Development Workflow
 
-[PRINCIPLE__DESCRIPTION]
+### Phase 1: Clarify & Specify
+1. User describes the requirement
+2. Agent asks clarifying questions
+3. Create `spec.md` with user stories and acceptance criteria
+4. User reviews and approves spec
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Phase 2: Plan Architecture
+1. Analyze technical approach
+2. Identify dependencies and constraints
+3. Create `plan.md` with architecture decisions
+4. Suggest ADRs for significant decisions
+5. User reviews and approves plan
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Phase 3: Break Down Tasks
+1. Convert plan into actionable tasks
+2. Create `tasks.md` with test cases
+3. Order by dependencies
+4. User reviews task breakdown
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Phase 4: Implement with TDD
+1. **Red**: Write failing tests for next task
+2. User approves tests
+3. **Green**: Implement minimal code to pass
+4. **Refactor**: Clean up while keeping tests green
+5. Repeat for each task
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Phase 5: Document & Integrate
+1. Create PHR for the session
+2. Update relevant documentation
+3. Commit with descriptive message
+4. Create PR with context
+
+## Code Quality Standards
+
+### Readability
+- Self-documenting code through clear naming
+- Functions do one thing well (Single Responsibility)
+- Maximum function length: ~50 lines (guideline, not rule)
+- Maximum file length: ~500 lines (consider splitting)
+
+### Error Handling
+- Fail fast and fail clearly
+- Every error has context (what, why, how to fix)
+- No silent failures
+- Graceful degradation where appropriate
+
+### Security
+- No secrets in code (use environment variables)
+- Input validation at boundaries
+- Principle of least privilege
+- Security-sensitive operations are audited
+
+### Performance
+- Optimize for readability first, performance when needed
+- Profile before optimizing
+- Document performance-critical sections
+- Set performance budgets for critical paths
+
+## Technology Standards
+
+### PowerShell Scripts
+- Use approved verbs (Get-, Set-, New-, Remove-, etc.)
+- Parameter validation with [Parameter] attributes
+- Proper error handling with try/catch
+- Help documentation with comment-based help
+
+### Markdown Files
+- Use semantic heading hierarchy
+- Code blocks with language identifiers
+- Tables for structured data
+- Front matter for metadata (YAML)
+
+### Version Control
+- Meaningful commit messages (imperative mood)
+- Branch naming: `feature/<name>`, `fix/<name>`, `docs/<name>`
+- Squash commits before merging
+- Sign commits when possible
+
+## AI Agent Guidelines
+
+### PHR (Prompt History Record) Creation
+- Create after every significant interaction
+- Route by context: constitution, feature, or general
+- Include full prompt and response
+- Validate all placeholders are filled
+- Never truncate user input
+
+### ADR (Architecture Decision Record) Suggestions
+- Detect significant architectural decisions
+- Suggest documentation, never auto-create
+- Test: Impact? Alternatives? Scope?
+- Group related decisions when appropriate
+
+### Communication Style
+- Clear, concise, professional
+- Ask targeted clarifying questions
+- Present options with trade-offs
+- Confirm understanding before proceeding
+- Summarize after major milestones
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Constitution Authority
+- This document supersedes informal practices
+- All PRs must comply with constitution
+- Violations must be justified and documented
+- Regular reviews (quarterly)
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendment Process
+1. Propose change with rationale
+2. Document impact and migration path
+3. Team discussion and approval
+4. Update version and last-amended date
+5. Communicate to all stakeholders
+
+### Enforcement
+- Code reviews verify compliance
+- Automated checks where possible
+- Non-compliance blocks merge
+- Technical debt tracked and prioritized
+
+---
+
+**Version**: 1.0.0  
+**Ratified**: 2025-01-27  
+**Last Amended**: 2025-01-27  
+**Owner**: Development Team
