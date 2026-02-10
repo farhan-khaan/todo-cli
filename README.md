@@ -11,7 +11,39 @@ This workspace uses **Spec-Driven Development (SDD)** - a structured methodology
 - 📚 Automatic documentation of decisions
 - 🤖 AI agents that follow project standards
 
-## Quick Start
+## 🚀 Quick Start - CLI Application
+
+**New! Standalone CLI Task Manager** - Manage tasks directly from the command line!
+
+### Quick CLI Start
+```bash
+cd backend
+python cli_app.py
+```
+
+This launches an interactive menu where you can manage all your tasks without starting the API server.
+
+### CLI Command Examples
+```bash
+# Add a task
+python cli_app.py add "Complete project" -p high
+
+# List all tasks
+python cli_app.py list
+
+# Complete a task
+python cli_app.py complete <task-id>
+
+# View statistics
+python cli_app.py stats
+```
+
+📚 **Documentation:**
+- [Quick Start Guide](QUICKSTART_CLI.md) - Get started in 3 steps
+- [Full CLI Documentation](backend/CLI_README.md) - Complete guide with all features
+- [Project Summary](CLI_PROJECT_COMPLETE.md) - Overview of the CLI project
+
+## Quick Start (API/Web)
 
 ### 1. Open in VS Code with Claude Code
 
@@ -304,3 +336,5 @@ This workspace follows strict quality standards:
 *"Hello! I'd like to understand this project and create my first feature."*
 
 🚀 **Happy Spec-Driven Development!**
+#   t o d o - c l i - p h a s e - I I I - t o - V  
+ 
